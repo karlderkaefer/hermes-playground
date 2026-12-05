@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182820">
+  <title>Emberfen Keep</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./game.js"></script>
+  <script defer src="./play.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Emberfen Keep</h1>
+      <p>Hold the crossing against four waves of Mirelings.</p>
+    </header>
+    <div class="layout">
+      <section class="field" aria-label="Battlefield">
+        <div class="stock" id="stock" aria-label="Resources"></div>
+        <div id="board" role="group" aria-label="Build grid. Use arrow keys to move and Enter or Space to build."></div>
+        <p class="legend">✦ Keep · × Mirelings · edge arrows mark gates</p>
+        <div class="wave-bar">
+          <span id="battle"></span>
+          <button type="button" id="wave">Call wave 1</button>
+          <button type="button" id="restart">Restart</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <aside class="orders" aria-labelledby="build-title">
+        <h2 id="build-title">Build</h2>
+        <div id="palette" role="group" aria-label="Buildings"></div>
+        <h2>Field orders</h2>
+        <p>Choose a building, then tap a tile or use the arrow keys and press Enter. Call each wave when your defenses are ready.</p>
+        <p>The keep supplies 1 wood, stone and food each second. Resource buildings add 2 per second. Stores hold up to 80 of each.</p>
+        <p>Mirelings follow straight routes from the four gates and strike anything in their way. Towers deal 2 damage within 2 tiles along the grid, using 1 food per shot. Walls buy time for your archers.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
