@@ -65,7 +65,7 @@
     return true;
   }
 
-  function tick(game) {
+  function tick(game, onHit) {
     if (game.phase === 'won' || game.phase === 'lost') return;
     for (const [resource, amount] of Object.entries(income(game))) {
       game.stock[resource] = Math.min(cap, game.stock[resource] + amount);
@@ -86,6 +86,7 @@
       if (!target) continue;
       game.stock.food -= 1;
       target.hp -= 2;
+      onHit?.(index(target.x, target.y));
     }
     game.enemies = game.enemies.filter(enemy => enemy.hp > 0);
     for (const enemy of game.enemies) {
@@ -94,6 +95,7 @@
       if (x === keep.x && y === keep.y) {
         enemy.hp = 0;
         game.keepHp = Math.max(0, game.keepHp - wave.damage);
+        onHit?.(index(x, y));
         if (game.keepHp === 0) {
           game.phase = 'lost';
           game.event = 'The keep has fallen. Restart to try again.';
@@ -106,6 +108,7 @@
       if (blocker) {
         blocker.hp -= wave.damage;
         if (blocker.hp <= 0) game.tiles[tile] = null;
+        onHit?.(tile);
       } else {
         Object.assign(enemy, { x, y, entering: false });
       }

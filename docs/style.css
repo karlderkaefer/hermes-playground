@@ -35,6 +35,10 @@ p { margin: 0.5rem 0; }
   text-align: center;
 }
 small { color: #d5e0c1; }
+.icon { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
+.stock .wood .icon { color: #bef5a3; }
+.stock .stone .icon { color: #a7e4f0; }
+.stock .food .icon { color: #ffe08b; }
 button {
   background: #334d3c;
   border: 1px solid #6b886f;
@@ -72,6 +76,26 @@ button:disabled { opacity: 0.75; cursor: default; }
   bottom: 3px;
   left: 10%;
 }
+.cell-effect {
+  position: absolute;
+  inset: 2px;
+  border: 2px solid #ffe08b;
+  border-radius: 4px;
+  pointer-events: none;
+  animation: cell-flash 240ms ease-out both;
+}
+.cell-effect.hit {
+  border-color: #ff9a94;
+  background: #ff83694d;
+  animation-duration: 180ms;
+}
+@keyframes cell-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell .cell-effect { visibility: hidden; animation-duration: 0s; }
+}
 .enemy {
   position: absolute;
   right: 0;
@@ -87,14 +111,19 @@ button:disabled { opacity: 0.75; cursor: default; }
 .wave-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 #battle { flex: 1 1 100%; font-weight: 700; }
 .wave-bar button { min-height: 44px; padding: 6px 12px; }
+.wave-bar .icon { margin-inline-end: 0.35em; }
 #wave:not(:disabled) { color: #2d2119; background: var(--gold); }
 #status { min-height: 1.5em; color: var(--gold); }
 #palette { display: grid; gap: 6px; margin-bottom: 17px; }
 #palette button { display: flex; gap: 9px; align-items: center; text-align: left; min-height: 44px; padding: 4px 8px; }
 #palette button[aria-pressed="true"] { border-color: var(--gold); background: #504834; }
 #palette small { display: block; }
-.mark { width: 1.2em; text-align: center; font-size: 1.2rem; }
+.mark { flex: 0 0 1.2em; text-align: center; font-size: 1.2rem; }
 @media (max-width: 700px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   #palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .stock span { padding-inline: 2px; }
+  .stock .icon { width: 0.75em; height: 0.75em; }
 }
